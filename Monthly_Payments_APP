@@ -1,0 +1,43 @@
+package myMain;
+import java.util.Scanner;
+import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.io.FileNotFoundException;
+import java.io.DataInput;
+import java.io.File;
+
+public class MyClass {
+	 static Scanner userinput = new Scanner(System.in);
+	 static double computePayment(
+	                   double loanAmt,
+	                   double annualRate,
+	                   int years) {
+	     double monthlyRate = annualRate / 100.0 / 12.0;//Changed equation
+	     int numPeriods = years * 12;
+	     
+	     if (monthlyRate == 0) {
+	    	 return loanAmt / numPeriods;//Added error trap
+	     }
+	     
+	     double factor = Math.pow(1 + monthlyRate, numPeriods);
+	     double payment = loanAmt * (monthlyRate * factor) / (factor - 1);
+
+	     return payment;
+	 }
+
+	 public static void main (String[] args){  
+		 System.out.println("Welcome to Monthly Mortgage Calculator");
+		 System.out.print ("\nEnter principle: ");
+		 double a = userinput.nextDouble();
+		 System.out.print ("Enter yearly interest rate without percent: ");
+		 double b = userinput.nextDouble();
+		 System.out.print ("Enter number of years: ");
+	     int c = userinput.nextInt();
+	     System.out.println("\nThe monthly payment is " + computePayment(a,b,c));//Calculate
+	}
+}
